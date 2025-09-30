@@ -1,0 +1,129 @@
+\documentclass{article}
+
+\usepackage{blindtext}
+\usepackage{latexsym}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{xspace}
+\usepackage{float}
+\usepackage{cite}
+\usepackage{subcaption}
+\usepackage{subfiles}
+\usepackage{wrapfig}
+\usepackage{listings}
+\usepackage{siunitx}
+\usepackage{mathtools}
+\usepackage{tikz}
+
+\newcommand{\dd}{\mathrm{d}}
+
+\title{Ungraded pre-test, September 25th 2025}
+\author{Alessandro Marinoni}
+\date{\today}
+
+\begin{document}
+%	
+\maketitle
+%
+\noindent\textbf{Problem \#1}. State the mathematical definition of continuity for a function $f:\Re\rightarrow\Re$ in the neighborhood of a point $x_0$. (Preferentially use the so called $\epsilon$-$\delta$ definition)\\ \\
+\textbf{Solution}. For every $\epsilon>0$, there exists $\delta>0$ such that $\forall x$ for which $|x-x_0|<\delta\Rightarrow |f(x)-f(x_0)|<\epsilon$.\\ \\   
+
+\newpage
+\noindent\textbf{Problem \#2}.
+Find the indefinite integral of function $f(x):=\ln(x)$, with $x\in\Re>0$.\\ \\
+\textbf{Solution}. Integrating by parts yields
+\begin{equation*}
+	\int{\ln(x)\dd x} = \ln(x)x-\int{\frac{1}{x}x\dd x}+C=\ln(x)x-x+C,
+\end{equation*}
+where $C$ is an arbitrary constant.\\ \\
+% 
+\newpage
+\noindent\textbf{Problem \#3}. Find the function $y(x):\Re\rightarrow\Re$, which is the solution to the following differential equation
+%
+\begin{equation*}
+	\left\{
+	\begin{aligned}
+		&\frac{\dd^2 y(x)}{\dd x^2}=\alpha y(x) \\
+		&\left.y(x)\right|_{x=0}=1 \\
+		&\left.\frac{\dd y(x)}{\dd x}\right|_{x=0}=0 \\
+	\end{aligned}
+	\right.
+\end{equation*}\\ \\
+\textbf{Solution}. The differential problem states that the second derivative of the function $y(x)$ is proportional to the function itself at all points. We therefore impose the solution to be a generic exponential function
+\begin{equation*}
+	y(x)=Ce^{kx},
+\end{equation*}
+with $k$ and $C$ arbitrary parameters. By substituting into the differential problem we find the condition
+\begin{equation*}
+	k^2=\alpha\Rightarrow k=\pm \sqrt{\alpha}.
+\end{equation*}
+Since the differential equation is linear, any linear combination of its solutions is a solution. Therefore the most general solution can be written as
+\begin{equation*}
+	y(x)=C_1e^{\sqrt{\alpha}x}+C_2e^{-\sqrt\alpha x},
+\end{equation*}
+with $C_1$ and $C_2$ arbitrary constants. By imposing the initial conditions we find that the solution is
+\begin{equation*}
+	y(x)=\frac{1}{2}e^{\sqrt{\alpha}x}+\frac{1}{2}e^{-\sqrt\alpha x}\Rightarrow
+	\begin{cases}
+		\cosh(\sqrt{\alpha}x)&\text{if } \alpha>0\\
+		\cos(\sqrt{\alpha}x)&\text{if }\alpha<0\\
+	\end{cases}
+\end{equation*}
+The case $\alpha=0$ yields
+\begin{equation*}
+	y(x)=1.
+\end{equation*}  
+%
+\newpage
+\noindent\textbf{Problem \#4}. The integral form of Gauss' law yields the flux $\Phi$ of the electric field $\mathbf{E}$ through a generic surface $S$ as 
+%
+\begin{equation}
+	\Phi= \int_S \dd S \mathbf{E}(\mathbf{x})\cdot\hat n=\frac{Q}{\epsilon_0},
+\end{equation}
+%
+where $\hat n$ is the unit vector normal to $S$ and directed outwards, $Q$ the electric charge in the volume enclosed by $S$ and $\epsilon_0$ is the vacuum permittivity.
+Derive its differential formulation relating the electric field to the electric charge per unit of volume $\rho$ (i.e. the first of Maxwell's equations) under the assumptions that the electric field is a differentiable vector field, $S$ is a piece-wise smooth surface, and $\rho$ is a continuous function.\\ \\ 
+\textbf{Solution}. Given the assumptions, the divergence theorem applies:
+%
+\begin{equation}
+	\frac{Q}{\epsilon_0}=\int_S \dd S \mathbf{E}(\mathbf{x})\cdot\hat n = \int_V \dd V \nabla\cdot\mathbf{E}(\mathbf{x}).
+\end{equation}
+%
+The electric charge $Q$ enclosed within the volume is given by the volume integral of its density $\rho$:
+%
+\begin{equation}
+	\frac{Q}{\epsilon_0}=\int_V \dd V \frac{\rho}{\epsilon_0}, 
+\end{equation}
+%
+so that we have
+%
+\begin{equation}
+	\int_V \dd V\left[ \frac{\rho}{\epsilon_0} - \nabla\cdot\mathbf{E}(\mathbf{x})\right].
+\end{equation}
+%  
+The electric field is a differentiable function and the electric charge is assumed to be a continuous function in the domain. Hence, since the equation above has to hold for any volume $V$, the integrand function must be identically equal to zero, i.e.
+%
+\begin{equation}
+	\frac{\rho}{\epsilon_0} = \nabla\cdot\mathbf{E}(\mathbf{x}).
+\end{equation}
+%  
+\newpage
+\noindent\textbf{Problem \#5}.  Given the real-valued function 
+\begin{equation}
+	f(x) = \sqrt[3]{3+x}.
+\end{equation}
+Expand $f(x)$ as a Taylor series to second order in the neighborhood of the point $x_0=3$.\\ \\
+\textbf{Solution}.  The general formula for the Taylor expansion around a point $x_0$ is
+\begin{equation}
+	f(x)=\sum_{k=0}^N \left.\frac{\dd^{(k)} f(x)}{\dd x^k}\right|_{x=x_0}\frac{(x-x_0)^k}{k!}+o(x-x_0)^k.
+\end{equation}
+By taking $x_0=3$ and $k=2$ we obtain
+\begin{equation}
+	f(x)=\sqrt[3]{6}+\frac{x-3}{3\times6^{2/3}}-\frac{(x-3)^2}{54\times 6^{2/3}}+o(|x-3|^2).
+\end{equation}
+
+\end{document}
